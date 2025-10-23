@@ -1,0 +1,32 @@
+{
+	"type": "module",
+	"scripts": {
+		"dev": "wrangler dev --test-scheduled",
+		"cf-typegen": "wrangler types src/worker-configuration.d.ts",
+		"studio": "wrangler d1 execute snapshare --local --command='SELECT 1' > /dev/null 2>&1 && drizzle-kit studio --config drizzle.config.local.ts",
+		"push": "pnpm drizzle-kit push --config drizzle.config.local.ts",
+		"studio-prod": "drizzle-kit studio",
+		"drizzle-kit": "drizzle-kit",
+		"format": "prettier --write .",
+		"lint": "prettier --check . && eslint ."
+	},
+	"devDependencies": {
+		"@cloudflare/workers-types": "^4.20251014.0",
+		"@eslint/compat": "^1.4.0",
+		"@eslint/js": "^9.38.0",
+		"@types/node": "^24.9.1",
+		"drizzle-kit": "^0.31.5",
+		"eslint": "^9.38.0",
+		"eslint-config-prettier": "^10.1.8",
+		"globals": "^16.4.0",
+		"jiti": "^2.6.1",
+		"prettier": "^3.6.2",
+		"typescript": "^5.9.3",
+		"typescript-eslint": "^8.46.2",
+		"wrangler": "^4.43.0"
+	},
+	"dependencies": {
+		"@libsql/client": "^0.15.15",
+		"drizzle-orm": "^0.44.6"
+	}
+}
